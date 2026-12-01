@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+  <!-- Brand star mark: square-ended cross + 45° cross (matches brand-star-shape.png) -->
+  <path
+    fill="#fff"
+    d="M38 0h24v38h38v24H62v38H38V62H0V38h38V0z"
+  />
+  <path
+    fill="#fff"
+    d="M38 0h24v38h38v24H62v38H38V62H0V38h38V0z"
+    transform="rotate(45 50 50)"
+  />
+</svg>

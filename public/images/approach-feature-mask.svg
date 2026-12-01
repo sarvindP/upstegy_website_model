@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88" aria-hidden="true">
+  <!-- Brand star scaled for a wide upper-card photo opening (white = visible image) -->
+  <g transform="translate(50 34) scale(1.02 0.98) translate(-50 -50)">
+    <g transform="translate(50 50) scale(0.9) translate(-50 -50)">
+      <g fill="#fff">
+        <rect x="38" y="0" width="24" height="100" rx="12" ry="12" />
+        <rect x="0" y="38" width="100" height="24" rx="12" ry="12" />
+        <g transform="rotate(45 50 50)">
+          <rect x="38" y="0" width="24" height="100" rx="12" ry="12" />
+          <rect x="0" y="38" width="100" height="24" rx="12" ry="12" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
