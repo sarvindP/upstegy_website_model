@@ -1,0 +1,32 @@
+---
+description: Site type scale (DM Sans / DM Serif Display) — use type-* classes and audit specs
+globs: app/**/*.tsx,components/**/*.tsx,app/globals.css
+alwaysApply: false
+---
+
+# Typography hierarchy
+
+Source of truth: [TYPOGRAPHY.md](../../TYPOGRAPHY.md) and [lib/typography.ts](../../lib/typography.ts).
+
+Font: **DM Sans** (sans) and **DM Serif Display** italic (emphasis only) via `next/font` in [`lib/fonts.ts`](../../lib/fonts.ts). Do not add a third sans family without updating TYPOGRAPHY.md.
+
+## Class mapping
+
+| Role | Class | Spec |
+|------|-------|------|
+| Page H1 (hero) | `type-hero` | Display clamp, weight **400**, tight tracking |
+| Statement word | `type-statement` | 87px / 77px LH / -4.36px tracking |
+| Section H2 | `type-section` | 44px / 44px LH / -1.33px |
+| Card / FAQ H3 | `type-accordion` | 29px / 32px LH / -0.88px |
+| Nav links | `type-nav` | 14px / 400 |
+| Body | `type-body` | Responsive 16–18px, LH 1.65 |
+| Direct answer | `type-lead` | Under question headings |
+| Labels | `type-label` | 13px / **500** |
+
+## Rules
+
+- Headings use **font-weight 400**, not bold/semibold; emphasis via size and spacing only.
+- Pair question-style **H2** with **`type-lead`** as the first sentence (direct answer).
+- Adjust sizes or tracking in `app/globals.css` `@theme` + `.type-*` utilities; keep `lib/typography.ts` in sync.
+- On mobile, section/statement tracking already loosens in CSS — do not fight that with inline styles.
+- Use `type-statement` sparingly (single high-impact words).
