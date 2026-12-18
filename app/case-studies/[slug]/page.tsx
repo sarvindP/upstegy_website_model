@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import {
   HiArrowLeft,
   HiArrowUpRight,
@@ -44,7 +45,21 @@ export async function generateMetadata({
   });
 }
 
-export default async function CaseStudyDetailPage({
+export default function CaseStudyDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <InteriorShell>
+      <Suspense fallback={<main id="main" className="min-h-[60vh] bg-white" />}>
+        <CaseStudyDetailContent params={params} />
+      </Suspense>
+    </InteriorShell>
+  );
+}
+
+async function CaseStudyDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -61,7 +76,7 @@ export default async function CaseStudyDetailPage({
     .slice(0, 3);
 
   return (
-    <InteriorShell>
+    <>
       <PageSchema
         path={`/case-studies/${study.id}`}
         title={`${study.seoTitle} | Upstegy`}
@@ -274,7 +289,7 @@ export default async function CaseStudyDetailPage({
                   </p>
                   <div className="mt-4">
                     <SharpCtaButton
-                      href="/book-a-strategy-call"
+                      href="/contact"
                       label="Book a strategy call"
                       variant="navy"
                       className="w-full"
@@ -355,6 +370,6 @@ export default async function CaseStudyDetailPage({
           </div>
         </section>
       </main>
-    </InteriorShell>
+    </>
   );
 }

@@ -69,6 +69,13 @@ const aboutClientLogos = [
   { name: "TFC", src: "/images/clients/tfc_logo_cc.png" },
   { name: "Veg Urban", src: "/images/clients/veg_urban.png" },
   { name: "Amaala Global", src: "/images/clients/amaala-global.png" },
+  { name: "Goodwill Shoes & Bags", src: "/images/clients/Goodwill%20Shoes%20%26%20Bags%20Logo.png" },
+  { name: "Home Craves", src: "/images/clients/Home%20Craves%20Purple%20Sticker%20Logo.png" },
+  { name: "KiddyFly", src: "/images/clients/Kiddyfly%20Playful%20Rainbow%20Logo.png" },
+  { name: "Hal & Al's", src: "/images/clients/Made%20With%20Love_%20Hal%20%26%20Al%E2%80%99s%20Badge.png" },
+  { name: "Mamber & Bloom", src: "/images/clients/Mamber%20%26%20Bloom%20Floral%20Emblem.png" },
+  { name: "Almusafir", src: "/images/clients/Olive-Green%20Arabic%20Travel%20Logo.png" },
+  { name: "Peixun School of Research & Training", src: "/images/clients/Peixun%20Research%20%26%20Training%20Logo.png" },
 ] as const;
 
 const approachSteps = [
@@ -104,7 +111,7 @@ const approachSteps = [
 
 const coFounders = [
   {
-    imageSrc: "/images/co_founders/1.png",
+    imageSrc: "/images/IMG_5940.JPG",
     name: "Dr. Siddique Sidheeqi",
     role: "Co-Founder and Principal Consultant",
     linkedinHref: "https://www.linkedin.com",
@@ -120,7 +127,7 @@ const coFounders = [
         { text: "." },
       ],
       [
-        { text: "At Upstegy, he advises companies and institutions on growth models, operating efficiency, and leadership structures—turning management research into decisions a team can act on." },
+        { text: "At Upstegy, he advises companies and institutions on growth models, operating efficiency, and leadership structures, turning management research into decisions a team can act on." },
       ],
     ],
     focus: [
@@ -131,7 +138,7 @@ const coFounders = [
     ],
   },
   {
-    imageSrc: "/images/co_founders/2.webp",
+    imageSrc: "/images/IMG_5923.jpg",
     name: "Abdul Basith",
     role: "Co-Founder and Senior Consultant",
     linkedinHref: "https://www.linkedin.com",
@@ -193,10 +200,10 @@ export default function AboutPage() {
                 </span>
               </h1>
 
-              <div className="flex flex-col items-start">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col items-start lg:items-end">
+                <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                   <SharpCtaButton
-                    href="/book-a-strategy-call"
+                    href="/contact"
                     label="Book a strategy call"
                     variant="navy"
                   />
@@ -207,7 +214,7 @@ export default function AboutPage() {
                     Explore services
                   </Link>
                 </div>
-                <p className="mt-3.5 max-w-md text-left text-sm leading-[1.6] text-base-content/75 md:text-[0.9375rem]">
+                <p className="mt-3.5 max-w-md text-left text-sm leading-[1.6] text-base-content/75 md:text-[0.9375rem] lg:text-right">
                   Based in Calicut, Kerala, Upstegy advises founders and
                   leadership teams across India and the GCC on strategy,
                   finance, operations, and growth.
@@ -218,8 +225,8 @@ export default function AboutPage() {
             <div className="mt-8 grid gap-5 lg:grid-cols-3 lg:items-stretch">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#f4f4f4] md:aspect-[16/9] md:rounded-3xl lg:col-span-2 lg:aspect-auto lg:min-h-[24rem]">
                 <Image
-                  src="/images/approach/approach-assess.jpg"
-                  alt="Upstegy advisory working session in Calicut"
+                  src="/images/IMG_5939.JPG"
+                  alt="Upstegy co-founders and client leadership at a consulting workshop"
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   className="object-cover object-center"
@@ -368,14 +375,14 @@ export default function AboutPage() {
                 </h2>
                 <p className="mt-3 text-base leading-[1.7] text-base-content/75">
                   Upstegy is led by its two co-founders, who work directly on
-                  every engagement—combining academic management research,
+                  every engagement, combining academic management research,
                   consulting practice, and experience building businesses in
                   India and the Gulf.
                 </p>
               </div>
 
               <SharpCtaButton
-                href="/book-a-strategy-call"
+                href="/contact"
                 label="Book a strategy call"
                 variant="navy"
                 className="shrink-0 self-start"
@@ -385,13 +392,13 @@ export default function AboutPage() {
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:gap-10">
               {coFounders.map((founder) => (
                 <article key={founder.name} className="flex flex-col">
-                  <div className="relative aspect-[4/3.6] w-full overflow-hidden bg-[#f4f4f4]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4f4f4]">
                     <Image
                       src={founder.imageSrc}
                       alt={`${founder.name}, ${founder.role}`}
                       fill
                       sizes="(min-width: 640px) 50vw, 100vw"
-                      className="object-contain object-bottom px-6 pt-6"
+                      className="object-cover object-top"
                     />
                   </div>
 
@@ -499,7 +506,7 @@ export default function AboutPage() {
               </div>
               <p className="text-sm leading-[1.45] text-base-content/70 lg:ml-auto lg:max-w-[44rem] lg:pb-2 lg:text-right">
                 <span className="lg:block">
-                  We start by understanding the business and the decision under review—
+                  We start by understanding the business and the decision under review,
                 </span>
                 <span className="lg:block">
                   agreeing scope before any recommendation is drafted.

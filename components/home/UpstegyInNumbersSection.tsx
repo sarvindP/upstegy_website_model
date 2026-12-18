@@ -7,10 +7,10 @@ import {
 } from "@/lib/home-sections";
 
 const statColorClasses = [
-  "text-[#60A5FA]",
-  "text-[#FB923C]",
-  "text-[#34D399]",
-  "text-[#A78BFA]",
+  "text-[#263eff]",
+  "text-[#ea580c]",
+  "text-[#059669]",
+  "text-[#6d28d9]",
 ] as const;
 
 export function UpstegyInNumbersSection() {
@@ -24,26 +24,22 @@ export function UpstegyInNumbersSection() {
         <div className="home-numbers__layout">
           <figure className="home-numbers__media" data-scroll-mask>
             <Image
-              src="/images/corporate-learning.jpg"
+              src="/images/IMG_3791.jpg"
               alt="Upstegy leadership speaking session with founders and business leaders"
               fill
               sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover object-center"
+              className="object-cover object-top"
             />
           </figure>
 
           <div className="home-numbers__content" data-scroll-intro>
-            <SectionEyebrow>{upstegyNumbersEyebrow}</SectionEyebrow>
+            <SectionEyebrow tone="blue">{upstegyNumbersEyebrow}</SectionEyebrow>
             <h2
               id="upstegy-in-numbers-heading"
-              className="home-numbers__heading text-white"
+              className="home-numbers__heading mt-4 text-base-content"
             >
-              <span className="home-numbers__heading-line">
-                What do these numbers tell you
-              </span>
-              <span className="home-numbers__heading-line font-serif-display italic text-[#eef3ff]">
-                about Upstegy?
-              </span>
+              Our advisory work{" "}
+              <span className="font-serif-display italic">in numbers.</span>
             </h2>
             <p className="home-numbers__body">{upstegyNumbersBody}</p>
 

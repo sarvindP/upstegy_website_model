@@ -33,7 +33,7 @@ export const bookingConfig = {
   meetingFormats: [
     "Video call",
     "Phone call",
-    "In person — Calicut office",
+    "In person (Calicut office)",
   ] as const,
 } as const;
 

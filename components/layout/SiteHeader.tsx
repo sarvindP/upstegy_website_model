@@ -7,8 +7,9 @@ import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa6";
-import { HiBars3, HiEnvelope, HiPhone, HiXMark } from "react-icons/hi2";
+import { HiArrowUpRight, HiBars3, HiEnvelope, HiPhone, HiXMark } from "react-icons/hi2";
 import { MobileNavMenu } from "@/components/layout/MobileNavMenu";
+import { IndustriesNavDropdown } from "@/components/layout/IndustriesNavDropdown";
 import { ServicesNavDropdown } from "@/components/layout/ServicesNavDropdown";
 import { mainNavLinks } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
@@ -25,6 +26,16 @@ type SiteHeaderProps = {
   compact?: boolean;
   /** Full-width header with 60px horizontal gutter (home hero). */
   heroGutter?: boolean;
+  /** Show top utility bar with email, phone, and social links. */
+  showUtilityBar?: boolean;
+  /** Keep only the logo and Contact CTA in the navbar (e.g. /prive). */
+  minimalNav?: boolean;
+  /** Keep overlay navbar fixed in place without scroll-pin or scroll-hide transitions. */
+  disableScrollBehavior?: boolean;
+  /** Render inside a hero container instead of fixed/sticky to the viewport. */
+  contained?: boolean;
+  /** Optional page-scoped theme override (e.g. prive-dark on /prive). */
+  theme?: "default" | "prive-dark";
 };
 
 function SocialIcon({ icon }: { icon: SocialLinkIcon }) {
@@ -50,10 +61,17 @@ export function SiteHeader({
   variant = "overlay",
   compact = false,
   heroGutter = false,
+  showUtilityBar = true,
+  minimalNav = false,
+  disableScrollBehavior = false,
+  contained = false,
+  theme = "default",
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [servicesMegaOpen, setServicesMegaOpen] = useState(false);
+  const [industriesMegaOpen, setIndustriesMegaOpen] = useState(false);
+  const megaOpen = servicesMegaOpen || industriesMegaOpen;
   const [scrollPinned, setScrollPinned] = useState(false);
   const [scrollHidden, setScrollHidden] = useState(false);
   const [headerBottom, setHeaderBottom] = useState(0);
@@ -86,6 +104,11 @@ export function SiteHeader({
   const onOverlay = variant === "overlay";
 
   useEffect(() => {
+    if (disableScrollBehavior) {
+      setScrollPinned(false);
+      setScrollHidden(false);
+      return;
+    }
 
     const getScrollY = () =>
       Math.max(
@@ -132,9 +155,10 @@ export function SiteHeader({
       document.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("touchmove", onScroll);
     };
-  }, [mobileOpen, megaOpen]);
+  }, [disableScrollBehavior, mobileOpen, megaOpen]);
 
-  const onLightBar = !onOverlay || scrollPinned || megaOpen;
+  const isPriveDark = theme === "prive-dark";
+  const onLightBar = !isPriveDark && (!onOverlay || scrollPinned || megaOpen);
 
   useEffect(() => {
     const updateBottom = () => {
@@ -156,11 +180,13 @@ export function SiteHeader({
   const utilityHoverText = onLightBar
     ? "hover:text-base-content"
     : "hover:text-white";
-  const navLink = onLightBar
-    ? "type-nav text-base-content hover:text-base-content"
-    : onOverlay
-      ? "type-nav text-white hover:text-white"
-      : "type-nav text-white/90 hover:text-white";
+  const navLink = isPriveDark
+    ? "type-nav text-[#fffdf7]/90 hover:text-[#fff1b8]"
+    : onLightBar
+      ? "type-nav text-base-content hover:text-base-content"
+      : onOverlay
+        ? "type-nav text-white hover:text-white"
+        : "type-nav text-white/90 hover:text-white";
   const rowClass = heroGutter
     ? "hero-fold-gutter mx-auto flex w-full max-w-none items-center"
     : "mx-auto flex w-full max-w-7xl items-center";
@@ -248,7 +274,7 @@ export function SiteHeader({
 
   return (
     <>
-      {!onOverlay ? utilityBar : null}
+      {showUtilityBar && !onOverlay ? utilityBar : null}
       <header
         ref={headerRef}
         style={
@@ -264,28 +290,32 @@ export function SiteHeader({
         className={`site-header shrink-0 transition-[transform,opacity,background-color,box-shadow,border-color] duration-[500ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none ${
           scrollHidden ? "opacity-0 pointer-events-none" : "opacity-100"
         } ${
-          onOverlay
-            ? `site-header--overlay ${
-                onLightBar
-                  ? `border-b border-base-200 bg-white text-base-content ${
-                      scrollPinned || megaOpen
-                        ? "shadow-[0_10px_32px_rgba(15,23,42,0.08)]"
-                        : ""
-                    }`
-                  : "border-b border-transparent bg-transparent text-white"
-              }`
-            : `site-header--solid sticky top-0 z-[100] ${
-                onLightBar
-                  ? `border-b border-base-200 bg-white text-base-content ${
-                      scrollPinned || megaOpen
-                        ? "shadow-[0_10px_32px_rgba(15,23,42,0.08)]"
-                        : ""
-                    }`
-                  : "border-b border-white/10 bg-agency-navy text-white"
-              }`
+          isPriveDark
+            ? "site-header--solid sticky top-0 z-[100] border-b border-[#2f220b] bg-[#0c0600]/95 text-[#fffdf7] backdrop-blur-md"
+            : contained
+              ? "relative z-20 w-full border-b border-transparent bg-transparent text-white"
+              : onOverlay
+                ? `site-header--overlay ${
+                    onLightBar
+                      ? `border-b border-base-200 bg-white text-base-content ${
+                          scrollPinned || megaOpen
+                            ? "shadow-[0_10px_32px_rgba(15,23,42,0.08)]"
+                            : ""
+                        }`
+                      : "border-b border-transparent bg-transparent text-white"
+                  }`
+                : `site-header--solid sticky top-0 z-[100] ${
+                    onLightBar
+                      ? `border-b border-base-200 bg-white text-base-content ${
+                          scrollPinned || megaOpen
+                            ? "shadow-[0_10px_32px_rgba(15,23,42,0.08)]"
+                            : ""
+                        }`
+                      : "border-b border-white/10 bg-agency-navy text-white"
+                  }`
         }`}
       >
-        {onOverlay ? utilityBar : null}
+        {showUtilityBar && onOverlay ? utilityBar : null}
 
       <div
         className={`${rowClass} gap-4 ${heroGutter ? "" : "px-[var(--hero-gutter-mobile)] sm:px-8 lg:px-12"} ${compact ? "py-3 lg:py-3.5" : "py-5"}`}
@@ -309,88 +339,140 @@ export function SiteHeader({
           className="site-header__nav ml-auto hidden items-center gap-1 lg:flex xl:gap-3"
           aria-label="Primary"
         >
-          {mainNavLinks.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-            if (item.href === "/services" && item.showMenuChevron) {
-              return (
-                <ServicesNavDropdown
-                  key={item.href}
-                  navLinkClass={navLink}
-                  onLightBar={onLightBar}
-                  topOffset={headerBottom}
-                  layout="desktop"
-                  heroGutter={heroGutter}
-                  onOpenChange={setMegaOpen}
-                />
-              );
-            }
-            return (
+          {!minimalNav ? (
+            <>
+              {mainNavLinks.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`);
+                if (item.href === "/services" && item.showMenuChevron) {
+                  return (
+                    <ServicesNavDropdown
+                      key={item.href}
+                      navLinkClass={navLink}
+                      onLightBar={onLightBar}
+                      topOffset={headerBottom}
+                      layout="desktop"
+                      heroGutter={heroGutter}
+                      onOpenChange={setServicesMegaOpen}
+                    />
+                  );
+                }
+                if (item.href === "/industries" && item.showMenuChevron) {
+                  return (
+                    <IndustriesNavDropdown
+                      key={item.href}
+                      navLinkClass={navLink}
+                      onLightBar={onLightBar}
+                      topOffset={headerBottom}
+                      layout="desktop"
+                      heroGutter={heroGutter}
+                      onOpenChange={setIndustriesMegaOpen}
+                    />
+                  );
+                }
+                return (
+                  <NavLink
+                    key={item.href}
+                    href={item.href}
+                    label={item.label}
+                    showChevronDown={item.showMenuChevron}
+                    className={`${navLink} px-2 py-2 tracking-wide`}
+                    aria-current={active ? "page" : undefined}
+                  />
+                );
+              })}
               <NavLink
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                showChevronDown={item.showMenuChevron}
-                className={`${navLink} px-2 py-2 tracking-wide`}
-                aria-current={active ? "page" : undefined}
+                href={accentNavLink.href}
+                label={accentNavLink.label}
+                className="nav-link-prive type-nav bg-transparent px-2 py-2 tracking-wide shadow-none"
+                clipClassName="nav-prive-clip"
+                labelClassName="nav-prive-text"
+                aria-current={
+                  pathname === accentNavLink.href ? "page" : undefined
+                }
               />
-            );
-          })}
-          <NavLink
-            href={accentNavLink.href}
-            label={accentNavLink.label}
-            className="nav-link-prive type-nav bg-transparent px-2 py-2 tracking-wide shadow-none"
-            clipClassName="nav-prive-clip"
-            labelClassName="nav-prive-text"
-            aria-current={pathname === accentNavLink.href ? "page" : undefined}
-          />
-          <SharpCtaButton
-            href={headerCta.href}
-            label={headerCta.label}
-            variant={headerCtaVariant}
-            className={`ml-2 shrink-0 ${headerCtaTransition}`}
-          />
+            </>
+          ) : null}
+          {minimalNav ? (
+            <Link
+              href={headerCta.href}
+              className={`site-header__cta-pill ml-2 inline-flex min-h-[2.65rem] shrink-0 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium no-underline ${headerCtaTransition} ${
+                onLightBar
+                  ? "bg-[#140a00] text-[#fffdf7] hover:bg-[#261808]"
+                  : "bg-white text-[#140a00] hover:bg-[#fff1b8]"
+              }`}
+            >
+              <span>{headerCta.label}</span>
+              <HiArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          ) : (
+            <SharpCtaButton
+              href={headerCta.href}
+              label={headerCta.label}
+              variant={headerCtaVariant}
+              className={`ml-2 shrink-0 ${headerCtaTransition}`}
+            />
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:hidden">
-          <SharpCtaButton
-            href={headerCta.href}
-            label={headerCta.label}
-            variant={headerCtaVariant}
-            size="sm"
-            className={headerCtaTransition}
-          />
-          <button
-            type="button"
-            className={`btn btn-ghost rounded-full ${
-              onLightBar
-                ? "text-base-content hover:bg-base-200"
-                : "text-white hover:bg-white/10"
-            }`}
-            aria-expanded={mobileOpen}
-            aria-controls={panelId}
-            onClick={() => setMobileOpen((value) => !value)}
-          >
-            <span className="sr-only">
-              {mobileOpen ? "Close menu" : "Open menu"}
-            </span>
-            {mobileOpen ? (
-              <HiXMark className="size-6" aria-hidden />
-            ) : (
-              <HiBars3 className="size-6" aria-hidden />
-            )}
-          </button>
+          {minimalNav ? (
+            <Link
+              href={headerCta.href}
+              className={`inline-flex min-h-[2.4rem] shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium ${headerCtaTransition} ${
+                onLightBar
+                  ? "bg-[#140a00] text-[#fffdf7] hover:bg-[#261808]"
+                  : "bg-white text-[#140a00] hover:bg-[#fff1b8]"
+              }`}
+            >
+              <span>{headerCta.label}</span>
+              <HiArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          ) : (
+            <SharpCtaButton
+              href={headerCta.href}
+              label={headerCta.label}
+              variant={headerCtaVariant}
+              size="sm"
+              className={headerCtaTransition}
+            />
+          )}
+          {!minimalNav ? (
+            <button
+              type="button"
+              className={`btn btn-ghost rounded-full ${
+                onLightBar
+                  ? "text-base-content hover:bg-base-200"
+                  : "text-white hover:bg-white/10"
+              }`}
+              aria-expanded={mobileOpen}
+              aria-controls={panelId}
+              onClick={() => setMobileOpen((value) => !value)}
+            >
+              <span className="sr-only">
+                {mobileOpen ? "Close menu" : "Open menu"}
+              </span>
+              {mobileOpen ? (
+                <HiXMark className="size-6" aria-hidden />
+              ) : (
+                <HiBars3 className="size-6" aria-hidden />
+              )}
+            </button>
+          ) : null}
         </div>
       </div>
 
-      <MobileNavMenu
-        panelId={panelId}
-        open={mobileOpen}
-        onClose={closeMobile}
-        panelRef={mobilePanelRef}
-      />
+      {!minimalNav ? (
+        <MobileNavMenu
+          panelId={panelId}
+          open={mobileOpen}
+          onClose={closeMobile}
+          panelRef={mobilePanelRef}
+        />
+      ) : null}
     </header>
     </>
   );

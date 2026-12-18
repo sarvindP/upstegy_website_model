@@ -20,7 +20,7 @@ export function FaqSection({
   idPrefix = "home-faq",
   sectionId = "faq",
   headingId = "home-faq-heading",
-  ctaHref = "/book-a-strategy-call",
+  ctaHref = "/contact",
   ctaLabel = "Book a strategy call",
 }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -35,7 +35,9 @@ export function FaqSection({
         <div className="home-faq__layout">
           <div className="home-faq__left" data-scroll-intro>
             <div className="home-faq__intro">
-              <SectionEyebrow className="home-faq__eyebrow">FAQ</SectionEyebrow>
+              <SectionEyebrow tone="orange" className="home-faq__eyebrow">
+                FAQ
+              </SectionEyebrow>
               <h2
                 id={headingId}
                 className="home-section-heading home-faq__heading text-base-content"

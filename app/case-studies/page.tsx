@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { CaseStudiesCatalog } from "@/components/case-studies/CaseStudiesCatalog";
 import { FaqSection } from "@/components/home/FaqSection";
@@ -90,7 +89,7 @@ function buildCollectionSchema() {
         "@type": "ListItem",
         position: index + 1,
         url: absoluteUrl(`/case-studies/${study.id}`),
-        name: `${study.client} — ${study.engagement}`,
+        name: `${study.client}: ${study.engagement}`,
       })),
     },
   };
@@ -129,10 +128,10 @@ export default function CaseStudiesPage() {
                 </span>
               </h1>
 
-              <div className="flex flex-col items-start">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col items-start lg:items-end">
+                <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                   <SharpCtaButton
-                    href="/book-a-strategy-call"
+                    href="/contact"
                     label="Book a strategy call"
                     variant="navy"
                   />
@@ -143,7 +142,7 @@ export default function CaseStudiesPage() {
                     Browse case studies
                   </Link>
                 </div>
-                <p className="mt-3.5 max-w-md text-left text-sm leading-[1.6] text-base-content/75 md:text-[0.9375rem]">
+                <p className="mt-3.5 max-w-md text-left text-sm leading-[1.6] text-base-content/75 md:text-[0.9375rem] lg:text-right">
                   Upstegy’s client work spans business planning, e-commerce and
                   brand positioning, management systems, education, and
                   organisational development. These case studies summarise each
@@ -239,49 +238,6 @@ export default function CaseStudiesPage() {
           sectionId="case-study-faq"
           headingId="case-study-faq-heading"
         />
-
-        {/* 5. Closing CTA */}
-        <section
-          aria-labelledby="case-studies-cta-heading"
-          className="bg-white py-16 md:py-24"
-        >
-          <div className="hero-fold-gutter mx-auto w-full">
-            <div className="relative flex min-h-[22rem] items-center overflow-hidden rounded-3xl bg-black p-8 text-white md:min-h-[26rem] md:p-14">
-              <Image
-                src="/images/approach/approach-engage.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 90vw, 100vw"
-                className="object-cover object-center"
-                aria-hidden
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/78 to-black/25"
-                aria-hidden
-              />
-              <div className="relative z-10 max-w-xl">
-                <h2
-                  id="case-studies-cta-heading"
-                  className="text-[clamp(1.85rem,1.2rem+2vw,3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-white"
-                >
-                  Facing a similar business challenge?
-                </h2>
-                <p className="mt-4 text-sm leading-[1.7] text-white/85 md:text-base">
-                  Share the business issue or decision your team is working
-                  through. Upstegy can discuss the context and whether its
-                  advisory work is relevant.
-                </p>
-                <div className="mt-8">
-                  <SharpCtaButton
-                    href="/book-a-strategy-call"
-                    label="Book a strategy call"
-                    variant="surface"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </InteriorShell>
   );

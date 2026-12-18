@@ -54,7 +54,7 @@ export const siteConfig = {
   shortDescription:
     "Upstegy is a boutique business and management consulting firm in Calicut, Kerala, advising businesses across India and the GCC on strategy, finance, operations, and growth.",
   longDescription:
-    "Based in Calicut, Kerala, we work with founders, business owners, and leadership teams across India and the GCC—turning hard business questions into clear priorities, workable plans, and steady execution.",
+    "Based in Calicut, Kerala, we work with founders, business owners, and leadership teams across India and the GCC, turning hard business questions into clear priorities, workable plans, and steady execution.",
 
   locale: "en-US",
   defaultLocale: "en",
@@ -94,10 +94,10 @@ export const siteConfig = {
     },
   ] as SocialLink[],
 
-  /** Warm gold accent navigation item — update route when Prive page exists. */
+  /** Warm gold accent navigation item — links to the Upstegy Privé page. */
   accentNavLink: {
     label: "Prive",
-    href: "/contact" as const,
+    href: "/prive" as const,
   },
 
   headerCta: {
@@ -106,37 +106,36 @@ export const siteConfig = {
   },
 
   heroImage: {
-    src: "/images/hero-team-placeholder.jpg",
-    alt: "Consulting team in a strategy working session",
+    src: "/images/dd90d029-2883-4353-9544-8889b71d30bc.JPG",
+    alt: "Upstegy consulting workshop with client leadership team",
   } satisfies HeroImageConfig,
 
   heroVideo: {
     src: "/videos/hero-background.mp4",
-    poster: "/images/hero-team-placeholder.jpg",
+    poster: "/images/dd90d029-2883-4353-9544-8889b71d30bc.JPG",
   } satisfies HeroVideoConfig,
 
   hero: {
-    eyebrow: "BUSINESS CONSULTING · INDIA & GCC",
+    eyebrow: "BUSINESS & MANAGEMENT CONSULTING · INDIA & GCC",
     headline: {
-      lineOne: "Business and management",
-      lineTwo: "consulting for decisions",
-      lineThreeLead: "that shape",
-      lineThreeEmphasis: "your company.",
+      lineOne: "Business & Management Consulting",
+      lineTwoLead: "for",
+      lineTwoEmphasis: "Your Biggest Decisions",
     },
     supporting:
-      "Upstegy is a boutique consulting firm in Calicut, Kerala. We work with founders across India and the GCC to fix unclear priorities, slowing sales, thinning margins, and outgrown systems.",
+      "Upstegy is a boutique consulting firm in Calicut, India, advising founders and leaders across India and the GCC on strategy, finance, operations and growth.",
     primaryCta: {
       label: "Book a strategy call",
-      href: "/book-a-strategy-call",
+      href: "/contact",
     },
     secondaryCta: {
-      label: "View our services",
+      label: "Explore our services",
       href: "/services",
     },
   },
 
   home: {
-    heroTitle: "Business and management consulting for decisions that shape your company.",
+    heroTitle: "Business & Management Consulting for Your Biggest Decisions",
     heroDirectAnswer:
       "We help leadership teams in Kerala, India, and the GCC align strategy, plans, and execution.",
     heroSupporting:
@@ -157,7 +156,7 @@ export const siteConfig = {
       id: "value-prop-one",
       question: "How do you turn strategy into action?",
       directAnswer:
-        "We define priorities, owners, and rhythms your team can run — not shelf-ware slideware.",
+        "We define priorities, owners, and rhythms your team can run, not shelf-ware slideware.",
       detail:
         "Typical outputs include roadmaps, KPI frameworks, and operating cadences aligned to your stage.",
     },
@@ -165,7 +164,7 @@ export const siteConfig = {
       id: "value-prop-two",
       question: "Can you work with family-owned businesses?",
       directAnswer:
-        "Yes — governance, professional management, and succession are core parts of our practice.",
+        "Yes. Governance, professional management, and succession are core parts of our practice.",
       detail:
         "We balance family dynamics with performance, clarity of roles, and decision rights.",
     },
@@ -206,7 +205,7 @@ export const siteConfig = {
       id: "finance-strategy",
       title: "Finance strategy & virtual CFO",
       summary:
-        "Giving owners a clear view of margins, cash flow, and working capital—not just historical accounts.",
+        "Giving owners a clear view of margins, cash flow, and working capital, not just historical accounts.",
       bullets: [
         "Budgeting, rolling forecasts, and cash-cycle reviews",
         "Product, customer, and channel margin analysis",
@@ -314,7 +313,7 @@ export const siteConfig = {
   about: {
     missionHeading: "What is Upstegy’s focus?",
     missionLead:
-      "We help founders and leadership teams turn tough business questions into clear priorities and workable plans—grounded in how your company actually runs.",
+      "We help founders and leadership teams turn tough business questions into clear priorities and workable plans, grounded in how your company actually runs.",
     missionBody:
       "Every engagement blends commercial judgement, financial discipline, and practical operating routines, without adding unnecessary bureaucracy.",
     values: [
@@ -336,7 +335,7 @@ export const siteConfig = {
     ],
     audienceHeading: "Who does Upstegy advise?",
     audienceLead:
-      "Founders, business owners, and leadership teams across India and the GCC—from new ventures to established SMEs and family-owned groups.",
+      "Founders, business owners, and leadership teams across India and the GCC, from new ventures to established SMEs and family-owned groups.",
     audienceBody:
       "We are most helpful when leadership needs to align around a major decision: launching a venture, fixing margins, building systems, or planning succession.",
   },
@@ -344,7 +343,7 @@ export const siteConfig = {
   proofBlock: {
     question: "How do engagements work?",
     directAnswer:
-      "Every project starts with agreed scope, deliverables, and cadence — documented before deep work begins.",
+      "Every project starts with agreed scope, deliverables, and cadence, documented before deep work begins.",
     items: [
       "Discovery call to confirm fit and objectives",
       "Written scope with milestones and roles",

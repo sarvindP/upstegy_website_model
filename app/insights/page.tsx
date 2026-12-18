@@ -60,7 +60,7 @@ const articles: readonly InsightArticle[] = [
       "Why rapid top-line reach eventually meets distribution and margin limits without stronger fundamentals.",
     serviceLabel: "Corporate strategy, Sales and market development",
     serviceHref: "/services",
-    imageSrc: "/images/stages/stage-growing.jpg",
+    imageSrc: "/images/coroporate_strategy.jpg",
   },
   {
     title: "Inside Kerala's healthcare gold rush",
@@ -116,7 +116,7 @@ const articles: readonly InsightArticle[] = [
       "Moving beyond statutory accounts to track gross margin, cash conversion, receivables ageing, and unit economics.",
     serviceLabel: "Finance strategy, CEO dashboard",
     serviceHref: "/services",
-    imageSrc: "/images/stages/stage-starting.jpg",
+    imageSrc: "/images/financia_strategy.jpg",
   },
   {
     title: "How to write SOPs for a growing company",
@@ -224,7 +224,7 @@ export default function InsightsPage() {
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-[1.65] text-base-content/75 md:text-[1.0625rem]">
                 Articles and practical guidance from Upstegy on the questions
-                that sit behind business decisions—carrying an author,
+                that sit behind business decisions, carrying an author,
                 publication date, sources, and links to the matching service.
               </p>
             </div>
@@ -267,7 +267,7 @@ export default function InsightsPage() {
 
               <div className="relative min-h-[20rem] overflow-hidden rounded-3xl bg-[#f4f4f4] md:min-h-[26rem]">
                 <Image
-                  src="/images/corporate-learning.jpg"
+                  src="/images/c69a3788-dd04-40ad-ae7f-f641003603ac 2.JPG"
                   alt={articles[0].title}
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
@@ -289,55 +289,6 @@ export default function InsightsPage() {
           sectionId="insights-faq"
           headingId="insights-faq-heading"
         />
-
-        {/* 4. Closing Rounded Banner */}
-        <section
-          aria-labelledby="insights-cta-heading"
-          className="bg-white py-[100px]"
-        >
-          <div className="hero-fold-gutter mx-auto w-full">
-            <div className="relative flex min-h-[24rem] items-center overflow-hidden rounded-3xl bg-[#05074d] p-8 text-white md:min-h-[28rem] md:p-14">
-              <Image
-                src="/images/approach/approach-diagnose.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 90vw, 100vw"
-                className="object-cover object-center"
-                aria-hidden
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-[#0a0c10]/95 via-[#0a0c10]/78 to-[#0a0c10]/20"
-                aria-hidden
-              />
-              <div className="relative z-10 max-w-xl">
-                <SectionEyebrow
-                  className="eyebrow-muted"
-                  style={{ backgroundColor: "#ffffff" }}
-                >
-                  Advisory support
-                </SectionEyebrow>
-                <h2
-                  id="insights-cta-heading"
-                  className="mt-5 text-[clamp(2rem,1.25rem+2.2vw,52px)] leading-[1.08] font-medium tracking-[-0.03em] text-white"
-                >
-                  Looking at a decision of{" "}
-                  <span className="font-serif-display italic">your own?</span>
-                </h2>
-                <p className="mt-5 text-sm leading-[1.7] text-white/80 md:text-base">
-                  Book a strategy call to discuss the priorities, margins, or
-                  operating systems on your desk with our consulting team.
-                </p>
-                <div className="mt-8">
-                  <SharpCtaButton
-                    href="/book-a-strategy-call"
-                    label="Book a strategy call"
-                    variant="surface"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </InteriorShell>
   );

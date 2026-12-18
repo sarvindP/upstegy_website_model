@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
               <p className="mt-3 text-sm font-medium text-base-content/70">
                 Last updated:{" "}
                 <span className="rounded bg-[#f4f4f4] px-2 py-0.5 font-mono text-xs text-[#05074d]">
-                  [CONFIRM EFFECTIVE DATE — DRAFT PENDING LEGAL REVIEW]
+                  [CONFIRM EFFECTIVE DATE: DRAFT PENDING LEGAL REVIEW]
                 </span>
               </p>
               <p className="type-lead mt-5 max-w-3xl text-base-content/85">
@@ -261,7 +261,7 @@ export default function PrivacyPolicyPage() {
                     additional internal uses (such as CRM tracking, client
                     onboarding records, or legal compliance){" "}
                     <span className="font-mono text-xs text-[#263eff]">
-                      [CONFIRM INTERNAL PURPOSES &amp; LAWFUL BASES — LEGAL REVIEW
+                      [CONFIRM INTERNAL PURPOSES &amp; LAWFUL BASES: LEGAL REVIEW
                       REQUIRED]
                     </span>{" "}
                     must be confirmed before publication.
@@ -393,11 +393,11 @@ export default function PrivacyPolicyPage() {
                       [LEGAL REVIEW REQUIRED]
                     </span>{" "}
                     Qualified counsel should confirm which laws apply to
-                    Upstegy&apos;s visitors and clients—including India&apos;s
+                    Upstegy&apos;s visitors and clients, including India&apos;s
                     Digital Personal Data Protection Act, 2023 and the Digital
                     Personal Data Protection Rules, 2025 (including applicable
                     commencement dates), as well as any relevant GCC data
-                    protection frameworks—and specify the exact rights, consent
+                    protection frameworks, and specify the exact rights, consent
                     mechanisms, and grievance-redressal process available to
                     individuals.
                   </p>

@@ -178,7 +178,7 @@ export function BookingConfirmedView() {
 
           {!confirmed.emailSent ? (
             <p className="mt-4 text-xs leading-[1.6] text-base-content/70">
-              Automated confirmation emails are not enabled yet—a member of our
+              Automated confirmation emails are not enabled yet. A member of our
               team will follow up directly at{" "}
               <span className="font-medium text-[#05074d]">
                 {confirmed.booking.email}

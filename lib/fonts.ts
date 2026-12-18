@@ -1,9 +1,9 @@
-import { DM_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
 
-/** Sans-serif: navigation, body, and primary headings */
-export const fontSans = DM_Sans({
+/** Body & UI font (Manrope variable 200..800) */
+export const fontSans = Manrope({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-manrope",
   display: "swap",
-  weight: ["300", "400", "500", "700"],
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
 });

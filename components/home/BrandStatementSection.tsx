@@ -32,7 +32,7 @@ export function BrandStatementSection() {
               aria-hidden="true"
             >
               <Image
-                src="/images/hero-team-placeholder.jpg"
+                src="/images/IMG_5939.JPG"
                 alt=""
                 fill
                 sizes="220px"
@@ -62,7 +62,7 @@ export function BrandStatementSection() {
               aria-hidden="true"
             >
               <Image
-                src="/images/corporate-learning.jpg"
+                src="/images/PHOTO-2025-12-17-17-22-16.jpg"
                 alt=""
                 fill
                 sizes="220px"
@@ -86,7 +86,7 @@ export function BrandStatementSection() {
               aria-hidden="true"
             >
               <Image
-                src="/images/approach/approach-engage.jpg"
+                src="/images/0ac98a57-b984-42a6-94b5-a4b319193139.JPG"
                 alt=""
                 fill
                 sizes="110px"

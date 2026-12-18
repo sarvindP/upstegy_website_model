@@ -15,14 +15,17 @@ import {
 } from "react-icons/hi2";
 import { CapabilityCard } from "@/components/home/CapabilityCard";
 import { FaqSection } from "@/components/home/FaqSection";
+import { ManagementToolsSection } from "@/components/home/HomePageSections";
 import { SectorsWeServeSection } from "@/components/home/SectorsWeServeSection";
 import { InteriorShell } from "@/components/layout/InteriorShell";
+import { ServicesGridModal } from "@/components/services/ServicesGridModal";
 import { BrandStar } from "@/components/ui/BrandStar";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 import { createPageMetadata } from "@/lib/metadata";
 import { pageFaqs } from "@/lib/page-faqs";
 import { PageSchema } from "@/lib/page-schema";
+import { serviceGroups } from "@/lib/services-data";
 
 const pageTitle = "Business and Management Consulting Services | Upstegy";
 const description =
@@ -46,79 +49,6 @@ export const metadata: Metadata = {
     title: pageTitle,
   },
 };
-
-const serviceGroups = [
-  {
-    id: "corporate-strategy",
-    title: "Corporate Strategy and Growth Advisory",
-    overview:
-      "Corporate strategy, business growth planning, market assessment, diversification, expansion and strategic roadmaps.",
-    imageSrc: "/images/coroporate_strategy.jpg",
-  },
-  {
-    id: "business-planning",
-    title: "Business Planning and Project Advisory",
-    overview:
-      "New venture planning, feasibility studies, business plans, DPRs, financial projections and project assessment.",
-    imageSrc: "/images/business_planning.jpg",
-  },
-  {
-    id: "finance-strategy",
-    title: "Finance Strategy and Performance Advisory",
-    overview:
-      "Financial strategy, budgeting, management accounts review, cash flow, working capital, profitability and virtual CFO support.",
-    imageSrc: "/images/financia_strategy.jpg",
-  },
-  {
-    id: "operations-systems",
-    title: "Operations and Management Systems",
-    overview:
-      "Operating model review, process improvement, SOP frameworks, internal controls, ERP readiness and management reporting.",
-    imageSrc: "/images/operation_management.jpg",
-  },
-  {
-    id: "organisation-people",
-    title: "Organisation and People Advisory",
-    overview:
-      "Organisation design, HR systems, job architecture, performance management, leadership development and succession preparation.",
-    imageSrc: "/images/organisation_people.jpg",
-  },
-  {
-    id: "sales-market",
-    title: "Sales and Market Development",
-    overview:
-      "Sales strategy, sales process design, pipeline management, sales training, channel development and customer retention.",
-    imageSrc: "/images/sales_market_development.jpg",
-  },
-  {
-    id: "brand-marketing",
-    title: "Brand and Marketing Advisory",
-    overview:
-      "Brand positioning, go-to-market strategy, marketing plans, channel selection, agency briefs and performance review.",
-    imageSrc: "/images/brand_market.jpg",
-  },
-  {
-    id: "family-business",
-    title: "Family Business Advisory",
-    overview:
-      "Family governance, professionalisation, next-generation readiness, succession planning and business continuity.",
-    imageSrc: "/images/family_business.jpg",
-  },
-  {
-    id: "ma-transaction",
-    title: "M&A and Transaction Support",
-    overview:
-      "Strategic assessment, transaction readiness, business review, financial information preparation and coordination with specialist advisers.",
-    imageSrc: "/images/m&a_transaction.jpg",
-  },
-  {
-    id: "corporate-learning",
-    title: "Corporate Learning and Founder Development",
-    overview:
-      "Corporate training, management development, sales capability, founder mentoring and one-to-one advisory.",
-    imageSrc: "/images/corporate_learning.jpg",
-  },
-] as const;
 
 const advisoryOutputs = [
   {
@@ -154,7 +84,7 @@ const advisoryOutputs = [
   },
   {
     label: "Monthly virtual CFO review packs",
-    bgImage: "/images/stages/stage-growing.jpg",
+    bgImage: "/images/financia_strategy.jpg",
     Icon: HiOutlineBanknotes,
   },
   {
@@ -201,10 +131,10 @@ export default function ServicesPage() {
                 </span>
               </h1>
 
-              <div className="flex flex-col items-start">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col items-start lg:items-end">
+                <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                   <SharpCtaButton
-                    href="/book-a-strategy-call"
+                    href="/contact"
                     label="Book a strategy call"
                     variant="navy"
                   />
@@ -215,9 +145,9 @@ export default function ServicesPage() {
                     Explore service groups
                   </Link>
                 </div>
-                <p className="mt-3.5 max-w-md text-left text-sm leading-[1.6] text-base-content/75 md:text-[0.9375rem]">
+                <p className="mt-3.5 max-w-md text-left text-sm leading-[1.6] text-base-content/75 md:text-[0.9375rem] lg:text-right">
                   Upstegy brings these areas into a coordinated advisory
-                  engagement where required—assessing your position, defining
+                  engagement where required, assessing your position, defining
                   priorities, and establishing the plans, frameworks, and
                   routines needed to take the work forward.
                 </p>
@@ -227,7 +157,7 @@ export default function ServicesPage() {
             <div className="mt-8 grid gap-5 lg:grid-cols-3 lg:items-stretch">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#f4f4f4] md:aspect-[16/9] md:rounded-3xl lg:col-span-2 lg:aspect-auto lg:min-h-[24rem]">
                 <Image
-                  src="/images/coroporate_strategy.jpg"
+                  src="/images/0ac98a57-b984-42a6-94b5-a4b319193139.JPG"
                   alt="Upstegy business and management advisory session"
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
@@ -303,7 +233,7 @@ export default function ServicesPage() {
         <section
           id="offerings"
           aria-labelledby="service-groups-heading"
-          className="bg-white pt-8 pb-[100px]"
+          className="bg-white pt-[100px] pb-[100px]"
         >
           <div className="hero-fold-gutter mx-auto w-full">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -313,7 +243,7 @@ export default function ServicesPage() {
                   id="service-groups-heading"
                   className="mt-5 text-[clamp(2rem,1.25rem+2.2vw,56px)] leading-[1.08] font-medium tracking-[-0.025em] text-[#05074d]"
                 >
-                  Our <span className="font-serif-display italic">Services</span>
+                  How We <span className="font-serif-display italic">Help</span>
                 </h2>
                 <p className="mt-4 text-sm leading-[1.65] text-base-content/75 md:text-base">
                   Upstegy brings these areas into a coordinated advisory
@@ -324,59 +254,77 @@ export default function ServicesPage() {
                 </p>
               </div>
               <SharpCtaButton
-                href="/book-a-strategy-call"
+                href="/contact"
                 label="Book a strategy call"
                 variant="navy"
                 className="shrink-0 self-start sm:self-end"
               />
             </div>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {serviceGroups.map((service) => (
-                <Link
-                  key={service.id}
-                  href="/contact"
-                  aria-label={`${service.title} — ${service.overview}`}
-                  className="group relative flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-xl bg-[#05074d] p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263eff] lg:min-h-[31rem]"
-                >
-                  <Image
-                    src={service.imageSrc}
-                    alt={service.title}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/30 to-transparent"
-                    aria-hidden
-                  />
-
-                  <div className="relative z-10 flex items-end justify-between gap-4">
-                    <h3 className="text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] leading-[1.2] font-medium tracking-[-0.02em] text-white">
-                      {service.title}
-                    </h3>
-                    <span
-                      className="card-arrow-circle inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/15 text-white backdrop-blur-sm transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#05074d]"
-                      aria-hidden
-                    >
-                      <span className="card-arrow-circle__stage">
-                        <span className="card-arrow-circle__arrow card-arrow-circle__arrow--exit">
-                          <HiArrowUpRight className="size-4" aria-hidden />
-                        </span>
-                        <span className="card-arrow-circle__arrow card-arrow-circle__arrow--enter">
-                          <HiArrowUpRight className="size-4" aria-hidden />
-                        </span>
-                      </span>
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <ServicesGridModal services={serviceGroups} />
 
           </div>
         </section>
 
-        {/* 3. Corporate Learning And Founder Development */}
+        {/* 3. What You Get From An Engagement */}
+        <section
+          id="advisory-outputs"
+          aria-labelledby="advisory-outputs-heading"
+          className="bg-white py-[100px]"
+        >
+          <div className="hero-fold-gutter mx-auto w-full">
+            <div className="grid items-end gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
+              <div>
+                <SectionEyebrow>Deliverables</SectionEyebrow>
+                <h2
+                  id="advisory-outputs-heading"
+                  className="mt-5 text-[clamp(2rem,1.25rem+2.2vw,56px)] leading-[1.08] font-medium tracking-[-0.025em] text-[#05074d]"
+                >
+                  What you get from an{" "}
+                  <span className="font-serif-display italic">engagement</span>
+                </h2>
+              </div>
+              <p className="text-sm leading-[1.55] text-base-content/75 lg:ml-auto lg:max-w-[36rem] lg:pb-2 lg:text-right">
+                Most engagements conclude with a defined output that the client
+                keeps and operates. These are prepared within the agreed scope
+                and written for the client’s own team to run.
+              </p>
+            </div>
+
+            <ul className="mt-12 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {advisoryOutputs.map(({ label, bgImage, Icon }) => (
+                <li key={label}>
+                  <CapabilityCard
+                    label={label}
+                    bgImage={bgImage}
+                    icon={<Icon className="size-5" aria-hidden />}
+                    showAccentBorder={false}
+                    hoverVariant="fill"
+                  />
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#f4f4f4] px-6 py-5">
+              <p className="text-sm leading-[1.6] text-base-content/80">
+                Looking for our structured diagnostic reviews, CEO dashboards,
+                and SOP maturity assessments?
+              </p>
+              <Link
+                href="/services#tools"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#05074d] underline decoration-[#05074d]/35 underline-offset-4 transition-colors hover:text-[#263eff] hover:decoration-[#263eff]"
+              >
+                <span>Explore all management tools</span>
+                <HiArrowUpRight className="size-4" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 3b. Management Tools & Business Reviews */}
+        <ManagementToolsSection />
+
+        {/* 4. Corporate Learning And Founder Development */}
         <section
           id="corporate-learning"
           aria-labelledby="corporate-learning-heading"
@@ -418,6 +366,13 @@ export default function ServicesPage() {
                     offers one-to-one advisory conversations for founders,
                     family business owners and successors.
                   </p>
+                  <div className="mt-6">
+                    <SharpCtaButton
+                      href="/services#corporate-learning"
+                      label="Explore corporate learning"
+                      variant="surface"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -477,57 +432,6 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 4. Advisory Outputs */}
-        <section
-          id="advisory-outputs"
-          aria-labelledby="advisory-outputs-heading"
-          className="bg-white py-[100px]"
-        >
-          <div className="hero-fold-gutter mx-auto w-full">
-            <div className="grid items-end gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
-              <div>
-                <SectionEyebrow>Deliverables</SectionEyebrow>
-                <h2
-                  id="advisory-outputs-heading"
-                  className="mt-5 text-[clamp(2rem,1.25rem+2.2vw,56px)] leading-[1.08] font-medium tracking-[-0.025em] text-[#05074d]"
-                >
-                  Advisory Outputs
-                </h2>
-              </div>
-              <p className="text-sm leading-[1.55] text-base-content/75 lg:ml-auto lg:max-w-[36rem] lg:pb-2 lg:text-right">
-                Most engagements conclude with a defined output that the client
-                keeps and operates. These are prepared within the agreed scope
-                and written for the client’s own team to run.
-              </p>
-            </div>
-
-            <ul className="mt-12 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {advisoryOutputs.map(({ label, bgImage, Icon }) => (
-                <li key={label}>
-                  <CapabilityCard
-                    label={label}
-                    bgImage={bgImage}
-                    icon={<Icon className="size-5" aria-hidden />}
-                    showAccentBorder={false}
-                    hoverVariant="fill"
-                  />
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-8 text-sm leading-relaxed text-base-content/75">
-              See{" "}
-              <Link
-                href="/#tools"
-                className="font-medium text-[#263eff] underline underline-offset-4 hover:text-[#05074d]"
-              >
-                management tools
-              </Link>{" "}
-              for the review instruments Upstegy designs with clients.
-            </p>
-          </div>
-        </section>
-
         {/* 5. Industries We Serve */}
         <SectorsWeServeSection surface="white" />
 
@@ -538,58 +442,6 @@ export default function ServicesPage() {
           sectionId="services-faq"
           headingId="services-faq-heading"
         />
-
-        {/* 7. Scope Of Advice + Closing CTA */}
-        <section
-          id="scope-of-advice"
-          aria-labelledby="scope-of-advice-heading"
-          className="bg-white py-[100px]"
-        >
-          <div className="hero-fold-gutter mx-auto w-full">
-            <div className="relative flex min-h-[26rem] items-center overflow-hidden rounded-3xl bg-[#05074d] p-8 text-white md:min-h-[32rem] md:p-14">
-              <Image
-                src="/images/coroporate_strategy.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 90vw, 100vw"
-                className="object-cover object-center"
-                aria-hidden
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-[#0a0c10]/95 via-[#0a0c10]/78 to-[#0a0c10]/20"
-                aria-hidden
-              />
-              <div className="relative z-10 max-w-xl">
-                <SectionEyebrow
-                  className="eyebrow-muted"
-                  style={{ backgroundColor: "#ffffff" }}
-                >
-                  Scope of advice
-                </SectionEyebrow>
-                <h2
-                  id="scope-of-advice-heading"
-                  className="mt-5 text-[clamp(2rem,1.25rem+2.2vw,52px)] leading-[1.08] font-medium tracking-[-0.03em] text-white"
-                >
-                  Bring us the business issue you are working on.
-                </h2>
-                <p className="mt-5 text-sm leading-[1.7] text-white/80 md:text-base">
-                  Upstegy provides advisory and review work. Statutory audit,
-                  tax filing, legal advice, independent valuation and regulated
-                  investment advice are carried out by appropriately qualified
-                  professionals, and we coordinate with them where an
-                  assignment requires.
-                </p>
-                <div className="mt-8">
-                  <SharpCtaButton
-                    href="/book-a-strategy-call"
-                    label="Book a strategy call"
-                    variant="surface"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </InteriorShell>
   );

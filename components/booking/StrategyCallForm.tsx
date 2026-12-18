@@ -593,7 +593,7 @@ export function StrategyCallForm() {
                           onClick={() => handleSelectDate(dayObj.dateKey)}
                           aria-pressed={isSelected}
                           aria-current={isToday ? "date" : undefined}
-                          aria-label={`${formatDateHeading(dayObj.dateKey)} — ${statusText}`}
+                          aria-label={`${formatDateHeading(dayObj.dateKey)}: ${statusText}`}
                           className={`relative flex h-11 flex-col items-center justify-center rounded-xl text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263eff] ${
                             isSelected
                               ? "bg-[#263eff] text-white shadow-sm"

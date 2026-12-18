@@ -1,72 +1,136 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { HiArrowLeft, HiArrowRight, HiArrowUpRight } from "react-icons/hi2";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 import { clientWorkCases, type ClientWorkCase } from "@/lib/home-sections";
 
 function ClientWorkCard({ item }: { item: ClientWorkCase }) {
-  return (
-    <article
-      className="relative flex h-full min-h-[16.5rem] w-full flex-col justify-between gap-10 overflow-hidden rounded-3xl bg-[#f4f4f4] p-6"
-      style={{ backgroundColor: "#f4f4f4" } as CSSProperties}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="min-w-0 text-[clamp(1.15rem,1.02rem+0.35vw,1.35rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-[#1a1a1a]">
-          {item.name}
-        </h3>
-        <div className="shrink-0 pt-1" aria-hidden>
+  const cardBody = (
+    <>
+      <div className="home-client-work__card-body">
+        <p className="home-client-work__summary">{item.summary}</p>
+
+        <div className="home-client-work__card-footer">
+          <div className="home-client-work__meta-copy">
+            <h3 className="home-client-work__title">{item.name}</h3>
+            <p className="home-client-work__category">{item.category}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="home-client-work__media">
+        <Image
+          src={item.imageSrc}
+          alt={item.imageAlt}
+          fill
+          sizes="(min-width: 1024px) 340px, (min-width: 640px) 280px, 100vw"
+          className={`home-client-work__media-image object-cover ${item.imagePosition ?? "object-center"}`}
+        />
+
+        <div className="home-client-work__media-overlay" aria-hidden />
+
+        {item.href ? (
+          <span className="home-client-work__arrow" aria-hidden>
+            <HiArrowUpRight className="size-4" aria-hidden />
+          </span>
+        ) : null}
+
+        <div className="home-client-work__logo">
           {item.logoSrc ? (
             <Image
               src={item.logoSrc}
-              alt=""
-              width={item.logoWidth ?? 601}
-              height={item.logoHeight ?? 288}
-              sizes="140px"
-              className="h-9 w-auto max-w-[7.5rem] object-contain"
+              alt={`${item.name} logo`}
+              width={item.logoWidth ?? 160}
+              height={item.logoHeight ?? 64}
+              className="home-client-work__logo-img"
             />
           ) : (
             <span
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-xs font-bold tracking-[0.04em] uppercase"
-              style={{ color: item.logoColor }}
+              className="home-client-work__logo-badge"
+              style={{ backgroundColor: item.logoColor }}
+              aria-label={`${item.name} mark`}
             >
               {item.logoLabel}
             </span>
           )}
         </div>
       </div>
-
-      <p className="mt-auto text-sm leading-[1.55] font-normal text-[#1a1a1a]/78">
-        {item.summary}
-      </p>
-    </article>
+    </>
   );
+
+  if (item.href) {
+    return (
+      <Link href={item.href} className="home-client-work__card group">
+        {cardBody}
+      </Link>
+    );
+  }
+
+  return <article className="home-client-work__card">{cardBody}</article>;
 }
 
 export function ClientWorkSection() {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const syncControls = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    setCanPrev(track.scrollLeft > 4);
+    setCanNext(track.scrollLeft < maxScroll - 4);
+  }, []);
+
+  useEffect(() => {
+    syncControls();
+    window.addEventListener("resize", syncControls);
+    return () => window.removeEventListener("resize", syncControls);
+  }, [syncControls]);
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstSlide = track.querySelector<HTMLLIElement>(
+      ".home-client-work__slide",
+    );
+    const step = firstSlide ? firstSlide.offsetWidth + 24 : 420;
+    track.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
   return (
     <section
       id="client-work"
       className="home-client-work"
       aria-labelledby="client-work-heading"
     >
-      <div className="hero-fold-gutter mx-auto w-full">
+      <svg width="0" height="0" className="absolute" aria-hidden>
+        <defs>
+          <clipPath
+            id="client-work-diagonal-clip"
+            clipPathUnits="objectBoundingBox"
+          >
+            <path d="M 0.22,0 L 1,0 L 1,1 L 0.06,1 Q 0,1 0.02,0.92 L 0.16,0.08 Q 0.18,0 0.22,0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div className="home-client-work__container">
         <div className="home-client-work__header" data-scroll-intro>
           <div className="home-client-work__intro">
-            <SectionEyebrow>Client work</SectionEyebrow>
-            <h2
-              id="client-work-heading"
-              className="home-section-heading home-section-heading--client-work text-base-content"
-            >
-              <span className="home-section-heading__line">
-                What Business Challenges Has
-              </span>
-              <span className="home-section-heading__line">
-                <span className="font-serif-display italic">Upstegy</span>{" "}
-                Supported?
-              </span>
+            <SectionEyebrow tone="violet" className="mb-4">
+              Client work
+            </SectionEyebrow>
+            <h2 id="client-work-heading" className="home-client-work__heading">
+              Select <span className="font-serif-display italic">client work</span>
             </h2>
           </div>
-          <div className="home-client-work__cta">
+
+          <div className="home-client-work__actions">
             <SharpCtaButton
               href="/case-studies"
               label="View Case Studies"
@@ -77,15 +141,46 @@ export function ClientWorkSection() {
         </div>
 
         <ul
+          ref={trackRef}
+          onScroll={syncControls}
           data-scroll-stagger
-          className="home-client-work__grid"
+          className="home-client-work__track"
         >
           {clientWorkCases.map((item) => (
-            <li key={item.id} data-scroll-item>
+            <li
+              key={item.id}
+              data-scroll-item
+              className="home-client-work__slide"
+            >
               <ClientWorkCard item={item} />
             </li>
           ))}
         </ul>
+
+        <div
+          className="home-client-work__nav"
+          role="group"
+          aria-label="Client work carousel controls"
+        >
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canPrev}
+            aria-label="Previous client work"
+            className="home-client-work__nav-btn"
+          >
+            <HiArrowLeft className="size-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            disabled={!canNext}
+            aria-label="Next client work"
+            className="home-client-work__nav-btn"
+          >
+            <HiArrowRight className="size-4" aria-hidden />
+          </button>
+        </div>
       </div>
     </section>
   );

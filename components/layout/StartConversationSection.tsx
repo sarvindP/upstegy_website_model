@@ -49,7 +49,7 @@ export function StartConversationSection() {
             ref={(node) => paintClosingButton(node, true)}
           />
           <SharpCtaButton
-            href="/book-a-strategy-call"
+            href="/contact"
             label="Book a strategy call"
             variant="navy"
             className="site-closing__btn"

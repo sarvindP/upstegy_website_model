@@ -17,7 +17,7 @@ export const footerExploreLinks: FooterColumn = {
     { label: "Services", href: "/services" },
     { label: "Case Studies", href: "/insights" },
     { label: "Insights", href: "/insights" },
-    { label: "Events", href: "/#events" },
+    { label: "Events & Gallery", href: "/events-gallery" },
     { label: "Contact", href: "/contact" },
   ],
 };

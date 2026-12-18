@@ -46,8 +46,8 @@ export function SectorsWeServeSection({
         <div className="home-sectors__header" data-scroll-intro>
           <div>
             <SectionEyebrow
+              tone="blue"
               className={isWhite ? undefined : "home-sectors__eyebrow"}
-              style={{ backgroundColor: isWhite ? "#f4f4f4" : "#e4e4e4" }}
             >
               {sectorsWeServeEyebrow}
             </SectionEyebrow>
@@ -55,12 +55,8 @@ export function SectorsWeServeSection({
               id="sectors-heading"
               className="home-section-heading home-section-heading--sectors text-base-content"
             >
-              <span className="home-section-heading__line">
-                Which Sectors Does
-              </span>
-              <span className="home-section-heading__line font-serif-display italic">
-                Upstegy Work With?
-              </span>
+              Sectors{" "}
+              <span className="font-serif-display italic">we serve</span>
             </h2>
           </div>
 
@@ -74,7 +70,7 @@ export function SectorsWeServeSection({
             <li key={sector.id} data-scroll-item className="flex">
               <Link
                 href="/industries"
-                aria-label={`${sector.title} — ${sector.summary}`}
+                aria-label={`${sector.title}: ${sector.summary}`}
                 className="group relative flex min-h-[16rem] w-full flex-col justify-end overflow-hidden rounded-xl bg-[#05074d] p-5 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263eff] lg:min-h-[18.5rem]"
               >
                 <Image
@@ -117,12 +113,12 @@ export function SectorsWeServeSection({
         </ul>
 
         {showViewAll ? (
-          <div className="mt-10 flex justify-start" data-scroll-intro>
+          <div className="mt-10 flex justify-center" data-scroll-intro>
             <SharpCtaButton
               href="/industries"
-              label="View all"
+              label="View All Sectors"
               variant="navy"
-              className="w-full sm:w-auto"
+              className="w-auto"
             />
           </div>
         ) : null}

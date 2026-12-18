@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { AboutUpstegySection } from "@/components/home/AboutUpstegySection";
-import { BrandStatementSection } from "@/components/home/BrandStatementSection";
-import { BrandStatementScrollReveal } from "@/components/motion/BrandStatementScrollReveal";
+import { BusinessStagesSection } from "@/components/home/BusinessStagesSection";
 import { ClientTestimonialsSection } from "@/components/home/ClientTestimonialsSection";
 import { ClientWorkSection } from "@/components/home/ClientWorkSection";
-import { ClosingCtaSection } from "@/components/home/ClosingCtaSection";
-import { CorporateLearningSection } from "@/components/home/CorporateLearningSection";
+import { EngagementApproachSection } from "@/components/home/EngagementApproachSection";
 import { EventsEngagementsSection } from "@/components/home/EventsEngagementsSection";
 import { FaqSection } from "@/components/home/FaqSection";
-import { HomePageSections } from "@/components/home/HomePageSections";
+import {
+  ConsultingCapabilitiesSection,
+  HomePageSections,
+} from "@/components/home/HomePageSections";
+import { IndiaGccConsultingSection } from "@/components/home/IndiaGccConsultingSection";
 import { InsightsSection } from "@/components/home/InsightsSection";
 import { SectorsWeServeSection } from "@/components/home/SectorsWeServeSection";
 import { UpstegyInNumbersSection } from "@/components/home/UpstegyInNumbersSection";
@@ -33,28 +34,21 @@ export default function HomePage() {
       />
 
       <AgencyHeroFold />
-      <div
-        className="home-brand-statement-shell"
-        style={{ backgroundColor: "#f4f4f4" }}
-      >
-        <BrandStatementScrollReveal>
-          <BrandStatementSection />
-        </BrandStatementScrollReveal>
-      </div>
 
       <main id="main">
         <HomeScrollReveals>
-          <AboutUpstegySection />
           <UpstegyInNumbersSection />
-          <HomePageSections />
+          <BusinessStagesSection />
+          <ConsultingCapabilitiesSection />
+          <IndiaGccConsultingSection />
           <ClientWorkSection />
-          <ClientTestimonialsSection />
-          <CorporateLearningSection />
+          <EngagementApproachSection />
           <SectorsWeServeSection limit={4} showViewAll />
+          <HomePageSections />
           <EventsEngagementsSection />
+          <ClientTestimonialsSection />
           <InsightsSection />
           <FaqSection />
-          <ClosingCtaSection />
         </HomeScrollReveals>
       </main>
     </div>

@@ -6,12 +6,12 @@ export function ClosingCtaSection() {
     <section
       id="closing-cta"
       aria-labelledby="home-closing-cta-heading"
-      className="bg-white pb-[100px]"
+      className="bg-white py-14 md:py-20"
     >
       <div className="hero-fold-gutter mx-auto w-full" data-scroll-intro>
         <div className="relative flex min-h-[24rem] items-center overflow-hidden rounded-3xl bg-[#05074d] p-8 text-white md:min-h-[28rem] md:p-14">
           <Image
-            src="/images/coroporate_strategy.jpg"
+            src="/images/IMG_4247.jpg"
             alt=""
             fill
             sizes="(min-width: 1024px) 90vw, 100vw"
@@ -36,7 +36,7 @@ export function ClosingCtaSection() {
             </p>
             <div className="mt-8">
               <SharpCtaButton
-                href="/book-a-strategy-call"
+                href="/contact"
                 label="Book a strategy call"
                 variant="surface"
               />

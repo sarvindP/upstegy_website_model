@@ -1,11 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 import { HeroBackgroundMedia } from "@/components/home/HeroBackgroundMedia";
-import { HeroMarquee } from "@/components/home/HeroMarquee";
 import { HomeHeroHeadline } from "@/components/home/HomeHeroHeadline";
 import { HomeHeroEntrance } from "@/components/motion/HomeHeroEntrance";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { clientTestimonials } from "@/lib/home-sections";
 import { isOwnerPlaceholder, siteConfig } from "@/lib/site-config";
 import type { Route } from "next";
 
@@ -34,24 +35,32 @@ export function AgencyHeroFold() {
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              "linear-gradient(to top, rgba(8, 10, 28, 0.94) 0%, rgba(8, 10, 28, 0.78) 22%, rgba(8, 10, 28, 0.42) 48%, rgba(8, 10, 28, 0.28) 72%, rgba(8, 10, 28, 0.34) 100%)",
+              "linear-gradient(to top, rgba(5, 7, 24, 0.96) 0%, rgba(5, 7, 24, 0.86) 28%, rgba(5, 7, 24, 0.54) 54%, rgba(5, 7, 24, 0.34) 78%, rgba(5, 7, 24, 0.44) 100%)",
           }}
           aria-hidden
         />
-        <div className="hero-fold-shell relative z-[2] flex h-full min-h-0 w-full flex-col">
-          <div className="hero-fold-content flex h-full min-h-0 flex-col justify-end">
-            <div className="hero-fold-grid grid w-full items-end lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
-              <div className="min-w-0">
+        <div className="hero-fold-shell relative z-[2] flex min-h-0 w-full flex-1 flex-col">
+          <div className="hero-fold-content flex min-h-0 flex-1 flex-col justify-end">
+            <div className="hero-fold-grid grid w-full items-end lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+              <div className="flex min-w-0 flex-col items-start">
+                <p className="hero-home-eyebrow" data-hero-eyebrow>
+                  {hero.eyebrow}
+                </p>
                 <HomeHeroHeadline />
-              </div>
-              <div className="flex w-full flex-col max-lg:mt-8 lg:w-[22rem] lg:max-w-none lg:items-end lg:pb-1">
                 <p
-                  className="hero-home-supporting text-white/90 lg:text-right"
+                  className="hero-home-supporting mt-4 text-white/95"
                   data-hero-supporting
                 >
                   {hero.supporting}
                 </p>
-                <div className="hero-fold-actions mt-5 flex flex-col gap-2.5 lg:w-max lg:flex-row lg:flex-wrap lg:items-center lg:justify-end">
+                <div className="hero-fold-actions mt-6 flex w-full flex-col gap-2.5 lg:w-max lg:flex-row lg:flex-wrap lg:items-center">
+                  <SharpCtaButton
+                    href={hero.primaryCta.href as Route}
+                    label={hero.primaryCta.label}
+                    variant="surface"
+                    className="w-full lg:w-auto"
+                    data-hero-cta
+                  />
                   <Link
                     href={hero.secondaryCta.href as Route}
                     className="hero-btn-ghost w-full lg:w-auto"
@@ -64,20 +73,40 @@ export function AgencyHeroFold() {
                       <HiArrowUpRight className="size-4" />
                     </span>
                   </Link>
-                  <SharpCtaButton
-                    href={hero.primaryCta.href as Route}
-                    label={hero.primaryCta.label}
-                    variant="surface"
-                    className="w-full lg:w-auto"
-                    data-hero-cta
-                  />
+                </div>
+              </div>
+
+              <div
+                className="flex items-center gap-3.5 max-lg:mt-4 lg:justify-end lg:pb-1"
+                data-hero-cta
+              >
+                <p className="text-left text-xs leading-snug font-normal text-white/90 sm:text-sm lg:text-right">
+                  <span className="block">Trusted by founders &amp; leaders</span>
+                  <span className="block">across India and the GCC.</span>
+                </p>
+                <div className="flex shrink-0 items-center -space-x-2">
+                  {clientTestimonials.slice(0, 3).map((item) =>
+                    item.avatarSrc ? (
+                      <div
+                        key={item.id}
+                        className="relative size-10 overflow-hidden rounded-full bg-white shadow-sm"
+                      >
+                        <Image
+                          src={item.avatarSrc}
+                          alt={item.author}
+                          fill
+                          sizes="40px"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    ) : null,
+                  )}
                 </div>
               </div>
             </div>
           </div>
         </div>
         </div>
-        <HeroMarquee />
       </HomeHeroEntrance>
     </section>
   );

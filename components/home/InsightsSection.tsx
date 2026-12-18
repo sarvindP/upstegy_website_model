@@ -19,16 +19,14 @@ export function InsightsSection() {
       <div className="hero-fold-gutter mx-auto w-full">
         <div className="home-insights__header" data-scroll-intro>
           <div>
-            <SectionEyebrow>{insightsSectionEyebrow}</SectionEyebrow>
+            <SectionEyebrow tone="violet">{insightsSectionEyebrow}</SectionEyebrow>
             <h2
               id="insights-heading"
               className="home-section-heading home-section-heading--insights text-base-content"
             >
-              <span className="home-section-heading__line">
-                Perspectives On Strategy,
-              </span>
+              <span className="home-section-heading__line">Insights on</span>
               <span className="home-section-heading__line font-serif-display italic">
-                Governance And Execution
+                strategy and execution
               </span>
             </h2>
           </div>

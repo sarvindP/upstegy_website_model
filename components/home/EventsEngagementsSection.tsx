@@ -51,7 +51,7 @@ export function EventsEngagementsSection() {
       <div className="hero-fold-gutter mx-auto w-full">
         <div className="home-events__header" data-scroll-intro>
           <div className="home-events__intro">
-            <SectionEyebrow className="home-events__eyebrow">
+            <SectionEyebrow tone="green" className="home-events__eyebrow">
               {eventsEngagementsEyebrow}
             </SectionEyebrow>
             <h2
@@ -69,8 +69,8 @@ export function EventsEngagementsSection() {
           </div>
           <div className="home-events__cta">
             <SharpCtaButton
-              href="/insights"
-              label="View events and engagements"
+              href="/events-gallery"
+              label="View events and gallery"
               variant="navy"
               className="w-full sm:w-auto"
             />

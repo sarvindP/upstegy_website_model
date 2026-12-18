@@ -15,7 +15,7 @@ import {
   corporateLearningThemes,
 } from "@/lib/home-sections";
 
-const CORPORATE_LEARNING_IMAGE = "/images/corporate-learning.jpg";
+const CORPORATE_LEARNING_IMAGE = "/images/PHOTO-2025-12-17-17-22-22.jpg";
 
 const themeVisuals: Array<{ icon: IconType; colorClass: string }> = [
   { icon: HiUserGroup, colorClass: "text-[#263eff]" },
@@ -34,14 +34,6 @@ export function CorporateLearningSection() {
       className="home-corporate-learning"
       aria-labelledby="corporate-learning-heading"
     >
-      <style>{`
-        @media (min-width: 768px) {
-          section#corporate-learning .home-corporate-learning__visual {
-            aspect-ratio: 4 / 5;
-            height: auto;
-          }
-        }
-      `}</style>
       <div className="hero-fold-gutter mx-auto w-full">
         <div
           className="home-corporate-learning__panel"
@@ -50,7 +42,7 @@ export function CorporateLearningSection() {
           <figure className="home-corporate-learning__visual" data-scroll-mask>
             <Image
               src={CORPORATE_LEARNING_IMAGE}
-              alt="Illustrative photo of professionals working together around a table. Not an Upstegy client session."
+              alt="Upstegy corporate learning and leadership workshop session"
               fill
               className="home-corporate-learning__image object-cover"
               sizes="(min-width: 1024px) 46vw, (min-width: 768px) 42vw, 100vw"
@@ -59,9 +51,8 @@ export function CorporateLearningSection() {
 
           <div className="home-corporate-learning__content" data-scroll-intro>
             <SectionEyebrow
-              ref={setWhiteEyebrow}
+              tone="orange"
               className="home-corporate-learning__eyebrow"
-              style={{ backgroundColor: "#fff" }}
             >
               {corporateLearningEyebrow}
             </SectionEyebrow>
@@ -70,10 +61,10 @@ export function CorporateLearningSection() {
               className="home-corporate-learning__heading text-base-content"
             >
               <span className="home-corporate-learning__heading-line">
-                How Does Upstegy Build
+                Corporate learning and
               </span>
               <span className="home-corporate-learning__heading-line font-serif-display italic">
-                Leadership Capability?
+                leadership development
               </span>
             </h2>
             <p className="home-corporate-learning__body">{corporateLearningBody}</p>

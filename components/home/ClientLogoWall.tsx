@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useRef } from "react";
 import Image from "next/image";
+import { useGSAP } from "@gsap/react";
+import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/prefers-reduced-motion";
 import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 
 type ClientLogo = {
@@ -25,6 +28,11 @@ const LOGOS: ClientLogo[] = [
     opaqueLightBg: true,
   },
   { id: "fineporio", name: "Fineporio Tile Store", src: "/images/clients/fineporio.png" },
+  {
+    id: "hal-and-als",
+    name: "Hal & Al's",
+    src: "/images/clients/Made%20With%20Love_%20Hal%20%26%20Al%E2%80%99s%20Badge.png",
+  },
   { id: "iame", name: "IAME", src: "/images/clients/iame.png" },
   { id: "insocia", name: "Insocia", src: "/images/clients/Insocia.svg" },
   { id: "iset", name: "ISET", src: "/images/clients/iset.png" },
@@ -45,119 +53,189 @@ const LOGOS: ClientLogo[] = [
   { id: "tfc", name: "TFC", src: "/images/clients/tfc_logo_cc.png" },
   { id: "veg-urban", name: "Veg Urban", src: "/images/clients/veg_urban.png" },
   { id: "amaala-global", name: "Amaala Global", src: "/images/clients/amaala-global.png" },
+  {
+    id: "goodwill",
+    name: "Goodwill Shoes & Bags",
+    src: "/images/clients/Goodwill%20Shoes%20%26%20Bags%20Logo.png",
+  },
+  {
+    id: "home-craves",
+    name: "Home Craves",
+    src: "/images/clients/Home%20Craves%20Purple%20Sticker%20Logo.png",
+  },
+  {
+    id: "kiddyfly",
+    name: "KiddyFly",
+    src: "/images/clients/Kiddyfly%20Playful%20Rainbow%20Logo.png",
+  },
+  {
+    id: "mamber-bloom",
+    name: "Mamber & Bloom",
+    src: "/images/clients/Mamber%20%26%20Bloom%20Floral%20Emblem.png",
+  },
+  {
+    id: "almusafir",
+    name: "Almusafir",
+    src: "/images/clients/Olive-Green%20Arabic%20Travel%20Logo.png",
+  },
+  {
+    id: "peixun",
+    name: "Peixun School of Research & Training",
+    src: "/images/clients/Peixun%20Research%20%26%20Training%20Logo.png",
+  },
 ];
 
-const DESKTOP_ROWS = [
-  { shift: 0 },
-  { shift: 3 },
-  { shift: 6 },
-  { shift: 9 },
-  { shift: 12 },
-  { shift: 15 },
-  { shift: 18 },
-  { shift: 21 },
-  { shift: 1 },
-];
-
-const LOGOS_PER_ROW_DESKTOP = 10;
-const LOGOS_PER_ROW_MOBILE = 8;
-
-function sequenceForRow(shift: number, count: number) {
-  const offset = shift % LOGOS.length;
-  const rotated = [...LOGOS.slice(offset), ...LOGOS.slice(0, offset)];
-  return rotated.slice(0, count);
-}
+const LOGO_COLUMNS: ClientLogo[][] = [0, 1, 2, 3].map((colIndex) =>
+  LOGOS.filter((_, index) => index % 4 === colIndex),
+);
 
 export function ClientLogoWall() {
-  const [isMobile, setIsMobile] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const colRefs = useRef<Array<HTMLDivElement | null>>([null, null, null, null]);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsMobile(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  useGSAP(
+    () => {
+      registerGsapPlugins();
+
+      const section = sectionRef.current;
+      const cols = colRefs.current.filter((el): el is HTMLDivElement => el !== null);
+      if (!section || cols.length !== 4 || prefersReducedMotion()) return;
+
+      const durations = [28, 32, 26, 30];
+      const tweens = cols.map((col, index) => {
+        const movesDown = index % 2 === 0;
+        return gsap.fromTo(
+          col,
+          { yPercent: movesDown ? -50 : 0 },
+          {
+            yPercent: movesDown ? 0 : -50,
+            duration: durations[index],
+            ease: "none",
+            repeat: -1,
+            force3D: true,
+          },
+        );
+      });
+
+      let resetCall: gsap.core.Tween | null = null;
+      const st = ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        onUpdate: (self) => {
+          const boost = gsap.utils.clamp(-3.5, 3.5, self.getVelocity() / 500);
+          const targetScale = 1 + boost;
+
+          tweens.forEach((tween) => {
+            gsap.to(tween, {
+              timeScale: targetScale,
+              duration: 0.15,
+              overwrite: true,
+            });
+          });
+
+          resetCall?.kill();
+          resetCall = gsap.delayedCall(0.18, () => {
+            tweens.forEach((tween) => {
+              gsap.to(tween, {
+                timeScale: 1,
+                duration: 0.65,
+                ease: "power2.out",
+                overwrite: true,
+              });
+            });
+          });
+        },
+      });
+
+      return () => {
+        resetCall?.kill();
+        st.kill();
+        tweens.forEach((tween) => tween.kill());
+      };
+    },
+    { scope: sectionRef },
+  );
 
   if (LOGOS.length === 0) return null;
 
-  const activeRows = isMobile ? DESKTOP_ROWS.slice(0, 3) : DESKTOP_ROWS;
-  const logosPerRow = isMobile ? LOGOS_PER_ROW_MOBILE : LOGOS_PER_ROW_DESKTOP;
-
   return (
     <section
+      ref={sectionRef}
       className="client-logo-wall"
       aria-labelledby="client-logo-wall-heading"
     >
-      <div className="client-logo-wall__scroller" aria-hidden>
-        {activeRows.map((row, rowIndex) => {
-          const sequence = sequenceForRow(row.shift, logosPerRow);
-          return (
-            <div className="client-logo-wall__row" key={rowIndex}>
-              <div className="client-logo-wall__track">
-                {[0, 1].map((copy) => (
-                  <div
-                    className="client-logo-wall__set"
-                    key={copy}
-                    aria-hidden={copy === 1 ? true : undefined}
-                  >
-                    {sequence.map((logo, index) => {
-                      const accent =
-                        !logo.opaqueLightBg && (rowIndex * 3 + index) % 6 === 2;
-                      const delay = ((rowIndex * 5 + index * 2) % 9) * 0.65;
-                      return (
-                        <div
-                          className={`client-logo-wall__logo${accent ? " client-logo-wall__logo--accent" : ""}${logo.opaqueLightBg ? " client-logo-wall__logo--opaque-bg" : ""}`}
-                          style={
-                            accent
-                              ? ({ "--accent-delay": `${delay}s` } as CSSProperties)
-                              : undefined
-                          }
-                          key={`${copy}-${logo.id}-${index}`}
-                        >
-                          <Image
-                            src={logo.src}
-                            alt=""
-                            width={216}
-                            height={88}
-                            sizes="(max-width: 767px) 120px, 216px"
-                            loading="eager"
-                            decoding="async"
-                            unoptimized
-                            className="client-logo-wall__image"
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))}
+      <div className="client-logo-wall__inner hero-fold-gutter mx-auto w-full">
+        <div className="client-logo-wall__content" data-scroll-intro>
+          <h2 id="client-logo-wall-heading" className="client-logo-wall__heading">
+            <span className="client-logo-wall__heading-line">The Businesses</span>
+            <span className="client-logo-wall__heading-line font-serif-display italic">
+              We Advise
+            </span>
+          </h2>
+          <p className="client-logo-wall__copy">
+            Upstegy advises founders, business owners, and leadership teams
+            across India and the GCC. We help them set strategic priorities,
+            review business performance, and put clearer management systems in
+            place.
+          </p>
+          <SharpCtaButton
+            href="/insights"
+            label="View Case Studies"
+            variant="surface"
+            className="client-logo-wall__cta"
+          />
+        </div>
+
+        <div className="client-logo-wall__viewport">
+          <div className="client-logo-wall__grid">
+            {LOGO_COLUMNS.map((columnLogos, colIndex) => (
+              <div className="client-logo-wall__col" key={colIndex}>
+                <div
+                  ref={(el) => {
+                    colRefs.current[colIndex] = el;
+                  }}
+                  className="client-logo-wall__track"
+                >
+                  {[0, 1].map((setIndex) => (
+                    <div
+                      className="client-logo-wall__set"
+                      aria-hidden={setIndex === 1 || undefined}
+                      key={setIndex}
+                    >
+                      {columnLogos.map((logo, logoIndex) => {
+                        const accentDelay = `${(((colIndex * 3 + logoIndex) * 0.9) % 5.6).toFixed(2)}s`;
+                        return (
+                          <div
+                            className={`client-logo-wall__logo${logo.opaqueLightBg ? " client-logo-wall__logo--opaque-bg" : " client-logo-wall__logo--accent"}`}
+                            style={
+                              logo.opaqueLightBg
+                                ? undefined
+                                : ({ "--accent-delay": accentDelay } as React.CSSProperties)
+                            }
+                            key={`${setIndex}-${logo.id}`}
+                          >
+                            <Image
+                              src={logo.src}
+                              alt={setIndex === 0 ? logo.name : ""}
+                              width={180}
+                              height={72}
+                              sizes="(max-width: 767px) 96px, 160px"
+                              loading="eager"
+                              decoding="async"
+                              unoptimized
+                              className="client-logo-wall__image"
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="client-logo-wall__scrim" aria-hidden />
-      <div className="client-logo-wall__content hero-fold-gutter mx-auto w-full">
-        <h2 id="client-logo-wall-heading" className="client-logo-wall__heading">
-          <span className="client-logo-wall__heading-line">Just ask our</span>
-          <span className="client-logo-wall__heading-line font-serif-display italic">
-            clients.
-          </span>
-        </h2>
-        <p className="client-logo-wall__copy">
-          Founders, business owners, and leadership teams across Kerala, India,
-          and the GCC rely on Upstegy for strategy, performance reviews, and
-          clearer management systems.
-        </p>
-        <SharpCtaButton
-          href="/insights"
-          label="View Case Studies"
-          variant="surface"
-          className="client-logo-wall__cta"
-        />
-        <p className="sr-only">
-          Client logos, including {LOGOS.map((logo) => logo.name).join(", ")}.
-        </p>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

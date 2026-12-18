@@ -106,7 +106,7 @@ export default function TermsOfUsePage() {
               <p className="mt-3 text-sm font-medium text-base-content/70">
                 Last updated:{" "}
                 <span className="rounded bg-[#f4f4f4] px-2 py-0.5 font-mono text-xs text-[#05074d]">
-                  [Confirm effective date — draft pending legal review]
+                  [Confirm effective date: draft pending legal review]
                 </span>
               </p>
               <p className="type-lead mt-5 max-w-3xl text-base-content/85">
@@ -377,7 +377,7 @@ export default function TermsOfUsePage() {
                       <strong>Governing law &amp; disputes:</strong>{" "}
                       <span className="font-mono text-xs text-[#263eff]">
                         [Confirm governing law, venue, and dispute-resolution
-                        process — legal review required]
+                        process: legal review required]
                       </span>
                     </li>
                   </ul>

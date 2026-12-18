@@ -46,13 +46,16 @@ export function IndustriesGridModal({ industries }: IndustriesGridModalProps) {
   return (
     <>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {industries.map((industry) => (
+        {industries.map((industry, index) => (
           <button
             key={industry.id}
+            id={industry.id}
             type="button"
             onClick={() => setSelectedIndustry(industry)}
-            aria-label={`${industry.cardTitle} — ${industry.minorTitle}`}
-            className="group relative flex min-h-[28rem] w-full cursor-pointer flex-col justify-end overflow-hidden rounded-xl bg-[#05074d] p-6 text-left text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263eff] lg:min-h-[31rem]"
+            aria-label={`${industry.cardTitle}: ${industry.minorTitle}`}
+            className={`group relative flex min-h-[28rem] w-full scroll-mt-28 cursor-pointer flex-col justify-end overflow-hidden rounded-xl bg-[#05074d] p-6 text-left text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263eff] lg:min-h-[31rem] ${
+              index === 8 ? "lg:col-start-2" : ""
+            }`}
           >
             <Image
               src={industry.imageSrc}
@@ -71,7 +74,7 @@ export function IndustriesGridModal({ industries }: IndustriesGridModalProps) {
                 <h3 className="text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] leading-[1.2] font-medium tracking-[-0.02em] text-white">
                   {industry.cardTitle}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/80">
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/85">
                   {industry.minorTitle}
                 </p>
               </div>
@@ -134,12 +137,9 @@ export function IndustriesGridModal({ industries }: IndustriesGridModalProps) {
               </button>
 
               <div className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8">
-                <span className="inline-flex w-fit rounded-full border border-white/35 bg-transparent px-3 py-1 text-[0.6875rem] font-semibold tracking-[0.1em] text-white uppercase">
-                  {selectedIndustry.number} · {selectedIndustry.shortLabel}
-                </span>
                 <h3
                   id="industry-modal-title"
-                  className="mt-3 text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] leading-[1.18] font-medium tracking-[-0.025em] text-white"
+                  className="text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] leading-[1.18] font-medium tracking-[-0.025em] text-white"
                 >
                   {selectedIndustry.heading}
                 </h3>
@@ -178,7 +178,7 @@ export function IndustriesGridModal({ industries }: IndustriesGridModalProps) {
                   {selectedIndustry.ctaIntro}
                 </p>
                 <SharpCtaButton
-                  href="/book-a-strategy-call"
+                  href="/contact"
                   label="Book a strategy call"
                   variant="navy"
                   size="sm"

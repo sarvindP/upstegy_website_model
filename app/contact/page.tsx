@@ -179,7 +179,7 @@ export default function ContactPage() {
               {/* Right Column: Rounded Navy Enquiry Form Card */}
               <div className="rounded-3xl bg-[#05074d] p-7 text-white md:p-10">
                 <h2 className="text-[clamp(1.5rem,1.2rem+0.8vw,2rem)] leading-[1.15] font-medium tracking-[-0.025em] text-white">
-                  Book a strategy call
+                  Send an enquiry
                 </h2>
                 <p className="mt-2.5 text-sm leading-[1.6] text-white/80">
                   For a quicker route, send an enquiry below or message us on

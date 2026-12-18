@@ -7,42 +7,42 @@ export type ServicesMenuItem = {
   href: Route;
 };
 
-/** Header dropdown — align with upstegy.com service lines. */
+/** Header dropdown — core advisory areas plus dedicated Corporate Learning & Management Tools pages. */
 export const servicesMenuItems: ServicesMenuItem[] = [
   {
     id: "growth-strategy",
-    label: "Growth Strategy",
-    summary: "Priorities for new markets, product lines, and sharper focus.",
-    href: "/services",
+    label: "Corporate Strategy & Growth",
+    summary: "Priorities for new markets, expansion options, and annual plans.",
+    href: "/services#corporate-strategy" as Route,
   },
   {
-    id: "business-planning",
-    label: "Business Planning & Roadmaps",
-    summary: "Practical plans, milestones, and workflows your team can follow.",
-    href: "/services",
+    id: "finance-strategy",
+    label: "Finance Strategy & Virtual CFO",
+    summary: "Margins, cash flow, working capital, and monthly MIS packs.",
+    href: "/services#finance-strategy" as Route,
   },
   {
-    id: "market-insights",
-    label: "Market & Competitive Insights",
-    summary: "Understand your market and competitors for faster decisions.",
-    href: "/services",
+    id: "operations-systems",
+    label: "Operations, SOPs & People",
+    summary: "Workflow mapping, SOP frameworks, role clarity, and KPIs.",
+    href: "/services#operations-systems" as Route,
   },
   {
-    id: "team-clarity",
-    label: "Team & People Clarity",
-    summary: "Org design, leadership alignment, and role clarity.",
-    href: "/services",
+    id: "family-business",
+    label: "Family Business & M&A",
+    summary: "Governance, succession roadmaps, and transaction readiness.",
+    href: "/services#family-business" as Route,
   },
   {
-    id: "digital-ops",
-    label: "Digital & Operational Enablement",
-    summary: "Tools and systems to streamline operations and visibility.",
-    href: "/services",
+    id: "corporate-learning",
+    label: "Corporate Learning",
+    summary: "Sales training, team capability, and the LEAP leadership programme.",
+    href: "/services#corporate-learning" as Route,
   },
   {
-    id: "execution-rhythm",
-    label: "Execution & Operating Rhythm",
-    summary: "Goals, weekly rituals, and accountability that adapts.",
-    href: "/services",
+    id: "management-tools",
+    label: "Management Tools",
+    summary: "Structured reviews, CEO dashboards, and diagnostic frameworks.",
+    href: "/services#tools" as Route,
   },
 ];

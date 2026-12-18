@@ -190,7 +190,7 @@ export const caseStudies: readonly CaseStudyItem[] = [
       "Upstegy shaped a branded event concept for school principals and education decision-makers in Kerala.",
     situation:
       "School principals and education decision-makers across Kerala needed a dedicated, authoritative forum to address leadership, institutional management, and academic priorities.",
-    role: "Upstegy developed the branded event concept—defining its positioning, target audience, and programme architecture.",
+    role: "Upstegy developed the branded event concept, defining its positioning, target audience, and programme architecture.",
     workCompleted:
       "Structured the event positioning, audience definition, programme themes, and communication framework to convene school heads and education leaders across Kerala.",
     deliverables: [

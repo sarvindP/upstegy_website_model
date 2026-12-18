@@ -439,8 +439,8 @@ export function ServicesNavDropdown({
           {/* Column 1: Editorial Consulting Photography */}
           <div className="services-nav-mega__media">
             <Image
-              src="/images/corporate-learning.jpg"
-              alt="Upstegy consulting team collaborating in a strategy session"
+              src="/images/IMG_5939.JPG"
+              alt="Upstegy consulting leadership team"
               fill
               sizes="(min-width: 1024px) 34vw, 100vw"
               className="object-cover object-center"

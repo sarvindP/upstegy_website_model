@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { siteConfig } from "@/lib/site-config";
@@ -14,7 +13,6 @@ type FieldErrors = Partial<
 >;
 
 export function ContactForm() {
-  const router = useRouter();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -81,7 +79,6 @@ export function ContactForm() {
     if (!hasEndpoint) {
       setSubmitted(true);
       event.currentTarget.reset();
-      router.push("/enquiry-received");
       return;
     }
 
@@ -93,7 +90,6 @@ export function ContactForm() {
     if (response.ok) {
       setSubmitted(true);
       event.currentTarget.reset();
-      router.push("/enquiry-received");
       return;
     }
 
@@ -117,8 +113,8 @@ export function ContactForm() {
           className="rounded-2xl border border-white/25 bg-white/10 p-4 text-sm text-white"
         >
           {hasEndpoint
-            ? "Thank you — your enquiry has been sent. We will respond shortly."
-            : "Thank you — your enquiry details were validated. Email consult@upstegy.com or message us on WhatsApp at +91 98950 11177 for direct assistance."}
+            ? "Thank you, your enquiry has been sent. We will respond shortly."
+            : "Thank you, your enquiry details were validated. Email consult@upstegy.com or message us on WhatsApp at +91 98950 11177 for direct assistance."}
         </div>
       ) : null}
 

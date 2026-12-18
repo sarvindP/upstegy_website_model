@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HiChevronDown, HiXMark } from "react-icons/hi2";
 import { NavLink } from "@/components/NavLink";
+import { IndustriesNavDropdown } from "@/components/layout/IndustriesNavDropdown";
 import { ServicesNavDropdown } from "@/components/layout/ServicesNavDropdown";
 import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 import { mainNavLinks } from "@/lib/navigation";
@@ -86,6 +87,13 @@ export function MobileNavMenu({
               <li key={item.href}>
                 {item.href === "/services" && item.showMenuChevron ? (
                   <ServicesNavDropdown
+                    navLinkClass="site-header-mobile-menu__link"
+                    onLightBar={false}
+                    layout="mobile-menu"
+                    onNavigate={onClose}
+                  />
+                ) : item.href === "/industries" && item.showMenuChevron ? (
+                  <IndustriesNavDropdown
                     navLinkClass="site-header-mobile-menu__link"
                     onLightBar={false}
                     layout="mobile-menu"

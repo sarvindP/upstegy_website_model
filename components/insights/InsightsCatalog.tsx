@@ -58,7 +58,7 @@ export function InsightsCatalog({ articles }: InsightsCatalogProps) {
               <span className="font-serif-display italic">Guidance</span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-[1.6] text-base-content/75 md:text-base">
-              Original analysis, worked frameworks, and sector notes—each
+              Original analysis, worked frameworks, and sector notes, each
               linking directly to the consulting practice area it belongs to.
             </p>
           </div>

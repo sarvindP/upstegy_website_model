@@ -12,9 +12,10 @@ export const footerNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", showMenuChevron: true },
-  { label: "Industries", href: "/industries" },
+  { label: "Industries", href: "/industries", showMenuChevron: true },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
+  { label: "Events & Gallery", href: "/events-gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -23,9 +24,10 @@ export const mainNavLinks: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", showMenuChevron: true },
-  { label: "Industries", href: "/industries" },
+  { label: "Industries", href: "/industries", showMenuChevron: true },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
+  { label: "Events & Gallery", href: "/events-gallery" },
 ];
 
 /** @deprecated Use footerNav */

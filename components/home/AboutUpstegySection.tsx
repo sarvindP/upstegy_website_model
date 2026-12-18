@@ -4,9 +4,9 @@ import { SharpCtaButton } from "@/components/ui/SharpCtaButton";
 import { siteConfig } from "@/lib/site-config";
 
 const aboutCardImages = [
-  "/images/approach/approach-assess.jpg",
-  "/images/approach/approach-diagnose.jpg",
-  "/images/approach/approach-embed.jpg",
+  "/images/PHOTO-2025-12-17-17-22-16.jpg",
+  "/images/0ac98a57-b984-42a6-94b5-a4b319193139.JPG",
+  "/images/PHOTO-2025-12-17-17-22-22.jpg",
 ] as const;
 
 export function AboutUpstegySection() {
